@@ -2228,6 +2228,33 @@
         ]
       }
     },
+    "/api/v1/student/progress/units": {
+      "get": {
+        "tags": [
+          "student"
+        ],
+        "summary": "Student Unit History",
+        "description": "Unit-by-unit record for the Progress History page.",
+        "operationId": "student_unit_history_api_v1_student_progress_units_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitHistoryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/student/stats": {
       "get": {
         "tags": [
@@ -29840,6 +29867,140 @@
           "available_types"
         ],
         "title": "UnitContentMetaResponse"
+      },
+      "UnitHistoryItem": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "unit_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Name"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "lesson_viewed": {
+            "type": "boolean",
+            "title": "Lesson Viewed"
+          },
+          "quiz_attempts": {
+            "type": "integer",
+            "title": "Quiz Attempts"
+          },
+          "best_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Score"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "total_duration_s": {
+            "type": "integer",
+            "title": "Total Duration S"
+          },
+          "current": {
+            "type": "boolean",
+            "title": "Current"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "unit_name",
+          "subject",
+          "lesson_viewed",
+          "quiz_attempts",
+          "best_score",
+          "passed",
+          "total_duration_s",
+          "current"
+        ],
+        "title": "UnitHistoryItem"
+      },
+      "UnitHistoryResponse": {
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/UnitHistorySummary"
+          },
+          "per_unit": {
+            "items": {
+              "$ref": "#/components/schemas/UnitHistoryItem"
+            },
+            "type": "array",
+            "title": "Per Unit"
+          },
+          "strongest_subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strongest Subject"
+          }
+        },
+        "type": "object",
+        "required": [
+          "summary",
+          "per_unit",
+          "strongest_subject"
+        ],
+        "title": "UnitHistoryResponse"
+      },
+      "UnitHistorySummary": {
+        "properties": {
+          "units_completed": {
+            "type": "integer",
+            "title": "Units Completed"
+          },
+          "units_in_progress": {
+            "type": "integer",
+            "title": "Units In Progress"
+          },
+          "first_attempt_pass_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Attempt Pass Rate Pct"
+          },
+          "total_time_spent_s": {
+            "type": "integer",
+            "title": "Total Time Spent S"
+          }
+        },
+        "type": "object",
+        "required": [
+          "units_completed",
+          "units_in_progress",
+          "first_attempt_pass_rate_pct",
+          "total_time_spent_s"
+        ],
+        "title": "UnitHistorySummary"
       },
       "UnitProgressItem": {
         "properties": {

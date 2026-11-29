@@ -276,3 +276,32 @@ export interface StudentDashboard {
     at: string;
   }[];
 }
+
+// ─── Student progress history ────────────────────────────────────────────────
+
+export interface UnitHistorySummary {
+  units_completed: number;
+  units_in_progress: number;
+  /** null — not 0 — before the student has taken any first attempt. */
+  first_attempt_pass_rate_pct: number | null;
+  total_time_spent_s: number;
+}
+
+export interface UnitHistoryItem {
+  unit_id: string;
+  unit_name: string | null;
+  subject: string;
+  lesson_viewed: boolean;
+  quiz_attempts: number;
+  best_score: number | null;
+  passed: boolean;
+  total_duration_s: number;
+  /** false for a unit from a curriculum the student is no longer served (#758). */
+  current: boolean;
+}
+
+export interface UnitHistoryResponse {
+  summary: UnitHistorySummary;
+  per_unit: UnitHistoryItem[];
+  strongest_subject: string | null;
+}

@@ -116,3 +116,31 @@ class StatsResponse(BaseModel):
     streak_current_days: int
     streak_longest_days: int
     daily_activity: list[DailyActivity]
+
+
+class UnitHistorySummary(BaseModel):
+    units_completed: int
+    units_in_progress: int
+    # None, not 0, when the student has no first attempts yet, so the UI can
+    # say so instead of showing a pass rate they did not earn.
+    first_attempt_pass_rate_pct: float | None
+    total_time_spent_s: int
+
+
+class UnitHistoryItem(BaseModel):
+    unit_id: str
+    unit_name: str | None
+    subject: str
+    lesson_viewed: bool
+    quiz_attempts: int
+    best_score: float | None
+    passed: bool
+    total_duration_s: int
+    # False for a unit from a curriculum the student is no longer served (#758).
+    current: bool
+
+
+class UnitHistoryResponse(BaseModel):
+    summary: UnitHistorySummary
+    per_unit: list[UnitHistoryItem]
+    strongest_subject: str | None

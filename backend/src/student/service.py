@@ -513,6 +513,135 @@ async def _build_dashboard(
     }
 
 
+async def get_unit_history(
+    conn: asyncpg.Connection,
+    redis,
+    student_id: str,
+    *,
+    pool=None,
+    grade: int | None = None,
+) -> dict:
+    """The student's own unit-by-unit record, with the teacher report's definitions.
+
+    Units the student is no longer served (an earlier stream) are kept and marked
+    `current: False` rather than dropped: the time and passes happened, and the
+    summary counts them. Metric definitions match the teacher's per-student report
+    so the same child reads the same numbers on both screens.
+    """
+    unit_rows = await conn.fetch(
+        """
+        WITH s AS (
+            SELECT
+                unit_id,
+                MAX(subject)                                     AS subject,
+                MAX(attempt_number)                              AS quiz_attempts,
+                MAX((score::float / NULLIF(total_questions, 0)) * 100)
+                    FILTER (WHERE completed AND score IS NOT NULL
+                                  AND total_questions > 0)       AS best_score,
+                BOOL_OR(passed)                                  AS passed
+            FROM progress_sessions
+            WHERE student_id = $1::uuid
+            GROUP BY unit_id
+        ),
+        v AS (
+            SELECT
+                unit_id,
+                COUNT(*)                                         AS view_count,
+                COALESCE(SUM(duration_s), 0)::int                AS total_duration_s
+            FROM lesson_views
+            WHERE student_id = $1::uuid
+            GROUP BY unit_id
+        )
+        SELECT
+            COALESCE(s.unit_id, v.unit_id)                       AS unit_id,
+            s.subject                                            AS subject,
+            COALESCE(s.quiz_attempts, 0)                         AS quiz_attempts,
+            s.best_score                                         AS best_score,
+            COALESCE(s.passed, FALSE)                            AS passed,
+            COALESCE(v.view_count, 0) > 0                        AS lesson_viewed,
+            COALESCE(v.total_duration_s, 0)                      AS total_duration_s
+        FROM s
+        FULL OUTER JOIN v ON v.unit_id = s.unit_id
+        ORDER BY 1
+        """,
+        student_id,
+    )
+    unit_ids = [r["unit_id"] for r in unit_rows]
+
+    name_rows = await conn.fetch(
+        """
+        SELECT DISTINCT ON (unit_id) unit_id, unit_name
+        FROM curriculum_units WHERE unit_id = ANY($1::text[])
+        ORDER BY unit_id
+        """,
+        unit_ids,
+    )
+    unit_names = {r["unit_id"]: r["unit_name"] for r in name_rows}
+    subject_labels = await resolve_subject_labels(conn, unit_ids)
+
+    curriculum_ids = await _resolve_dashboard_curricula(conn, redis, student_id, pool, grade)
+    served: set[str] | None = None
+    if curriculum_ids:
+        served = {
+            r["unit_id"]
+            for r in await conn.fetch(
+                "SELECT unit_id FROM curriculum_units WHERE curriculum_id = ANY($1::text[])",
+                curriculum_ids,
+            )
+        }
+
+    per_unit = [
+        {
+            "unit_id": r["unit_id"],
+            "unit_name": unit_names.get(r["unit_id"]),
+            "subject": display_subject(subject_labels, r["unit_id"], r["subject"]),
+            "lesson_viewed": bool(r["lesson_viewed"]),
+            "quiz_attempts": r["quiz_attempts"] or 0,
+            "best_score": min(100.0, round(float(r["best_score"]), 1))
+            if r["best_score"] is not None
+            else None,
+            "passed": bool(r["passed"]),
+            "total_duration_s": int(r["total_duration_s"] or 0),
+            "current": served is None or r["unit_id"] in served,
+        }
+        for r in unit_rows
+    ]
+
+    summary_row = await conn.fetchrow(
+        """
+        SELECT
+            COUNT(DISTINCT unit_id) FILTER (WHERE passed)                       AS units_completed,
+            COUNT(*) FILTER (WHERE attempt_number = 1 AND passed AND completed) AS first_pass,
+            COUNT(*) FILTER (WHERE attempt_number = 1 AND completed)            AS first_total
+        FROM progress_sessions
+        WHERE student_id = $1::uuid
+        """,
+        student_id,
+    )
+    first_total = summary_row["first_total"] or 0
+    first_pass_rate = (
+        round(100.0 * (summary_row["first_pass"] or 0) / first_total, 1) if first_total else None
+    )
+
+    subject_scores: dict[str, list[float]] = {}
+    for u in per_unit:
+        if u["current"] and u["best_score"] is not None:
+            subject_scores.setdefault(u["subject"], []).append(u["best_score"])
+    subject_avg = {s: sum(v) / len(v) for s, v in subject_scores.items()}
+    strongest = max(subject_avg, key=subject_avg.__getitem__) if subject_avg else None
+
+    return {
+        "summary": {
+            "units_completed": summary_row["units_completed"] or 0,
+            "units_in_progress": sum(1 for u in per_unit if u["lesson_viewed"] and not u["passed"]),
+            "first_attempt_pass_rate_pct": first_pass_rate,
+            "total_time_spent_s": sum(u["total_duration_s"] for u in per_unit),
+        },
+        "per_unit": per_unit,
+        "strongest_subject": strongest,
+    }
+
+
 async def _build_standing(
     conn: asyncpg.Connection, student_id: str, grade: int | None
 ) -> dict | None:
