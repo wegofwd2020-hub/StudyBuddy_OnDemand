@@ -41,9 +41,7 @@ function PackageRow({
         <p className="truncate font-medium text-gray-900">
           {pkg.curriculum_name ?? pkg.curriculum_id}
         </p>
-        <p className="text-xs text-gray-400">
-          Added {formatDate(pkg.assigned_at)} · order {pkg.sort_order}
-        </p>
+        <p className="text-xs text-gray-400">Added {formatDate(pkg.assigned_at)}</p>
       </div>
       {confirm ? (
         <div className="ml-3 flex shrink-0 items-center gap-2">
