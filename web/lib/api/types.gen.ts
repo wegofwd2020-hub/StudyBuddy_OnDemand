@@ -7983,6 +7983,8 @@ export interface components {
         DashboardSummary: {
             /** Units Completed */
             units_completed: number;
+            /** Units Total */
+            units_total: number;
             /** Quizzes Passed */
             quizzes_passed: number;
             /** Current Streak Days */
