@@ -1188,6 +1188,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/student/progress/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Student Unit History
+         * @description Unit-by-unit record for the Progress History page.
+         */
+        get: operations["student_unit_history_api_v1_student_progress_units_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/student/stats": {
         parameters: {
             query?: never;
@@ -11433,6 +11453,46 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** UnitHistoryItem */
+        UnitHistoryItem: {
+            /** Unit Id */
+            unit_id: string;
+            /** Unit Name */
+            unit_name: string | null;
+            /** Subject */
+            subject: string;
+            /** Lesson Viewed */
+            lesson_viewed: boolean;
+            /** Quiz Attempts */
+            quiz_attempts: number;
+            /** Best Score */
+            best_score: number | null;
+            /** Passed */
+            passed: boolean;
+            /** Total Duration S */
+            total_duration_s: number;
+            /** Current */
+            current: boolean;
+        };
+        /** UnitHistoryResponse */
+        UnitHistoryResponse: {
+            summary: components["schemas"]["UnitHistorySummary"];
+            /** Per Unit */
+            per_unit: components["schemas"]["UnitHistoryItem"][];
+            /** Strongest Subject */
+            strongest_subject: string | null;
+        };
+        /** UnitHistorySummary */
+        UnitHistorySummary: {
+            /** Units Completed */
+            units_completed: number;
+            /** Units In Progress */
+            units_in_progress: number;
+            /** First Attempt Pass Rate Pct */
+            first_attempt_pass_rate_pct: number | null;
+            /** Total Time Spent S */
+            total_time_spent_s: number;
+        };
         /** UnitProgressItem */
         UnitProgressItem: {
             /** Unit Id */
@@ -13464,6 +13524,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProgressMapResponse"];
+                };
+            };
+        };
+    };
+    student_unit_history_api_v1_student_progress_units_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnitHistoryResponse"];
                 };
             };
         };

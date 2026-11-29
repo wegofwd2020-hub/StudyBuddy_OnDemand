@@ -6,6 +6,7 @@ Student self-service endpoints.
 Routes (all prefixed /api/v1 in main.py):
   GET /student/dashboard            → DashboardResponse   (L2 Redis 60 s cache)
   GET /student/progress             → ProgressMapResponse (backed by mat. view)
+  GET /student/progress/units       → UnitHistoryResponse (unit-by-unit record)
   GET /student/stats?period=7d|30d|all → StatsResponse
 
 Security:
@@ -22,8 +23,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from src.auth.dependencies import get_current_student
 from src.core.db import get_db
 from src.core.storage import StorageBackend, get_storage
-from src.student.schemas import DashboardResponse, ProgressMapResponse, StatsResponse
-from src.student.service import get_dashboard, get_progress_map, get_stats
+from src.student.schemas import (
+    DashboardResponse,
+    ProgressMapResponse,
+    StatsResponse,
+    UnitHistoryResponse,
+)
+from src.student.service import get_dashboard, get_progress_map, get_stats, get_unit_history
 from src.utils.logger import get_logger
 
 log = get_logger("student")
@@ -107,6 +113,38 @@ async def student_progress_map(
             )
 
     return ProgressMapResponse(**payload)
+
+
+@router.get("/student/progress/units", response_model=UnitHistoryResponse, status_code=200)
+async def student_unit_history(
+    request: Request,
+    student: Annotated[dict, Depends(get_current_student)],
+) -> UnitHistoryResponse:
+    """Unit-by-unit record for the Progress History page."""
+    student_id = student["student_id"]
+    cid = getattr(request.state, "correlation_id", "")
+
+    async with get_db(request) as conn:
+        try:
+            payload = await get_unit_history(
+                conn,
+                request.app.state.redis,
+                student_id,
+                pool=request.app.state.pool,
+                grade=student.get("grade"),
+            )
+        except Exception as exc:
+            log.error("unit_history_failed", error=str(exc), correlation_id=cid)
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "error": "internal_error",
+                    "detail": "Could not load progress history.",
+                    "correlation_id": cid,
+                },
+            )
+
+    return UnitHistoryResponse(**payload)
 
 
 @router.get("/student/stats", response_model=StatsResponse, status_code=200)

@@ -198,6 +198,36 @@ async function stubProgressApis(page: Page) {
       },
     }),
   );
+
+  // GET /student/progress/units — registered after the broad /student/progress**
+  // stub above, so it takes precedence for this path.
+  await page.route("**/api/v1/student/progress/units**", (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        summary: {
+          units_completed: 1,
+          units_in_progress: 0,
+          first_attempt_pass_rate_pct: 100,
+          total_time_spent_s: 900,
+        },
+        per_unit: [
+          {
+            unit_id: "G8-SCI-001",
+            unit_name: null,
+            subject: "Science",
+            lesson_viewed: true,
+            quiz_attempts: 1,
+            best_score: 100,
+            passed: true,
+            total_duration_s: 900,
+            current: true,
+          },
+        ],
+        strongest_subject: "Science",
+      },
+    }),
+  );
 }
 
 // ---------------------------------------------------------------------------
