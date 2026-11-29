@@ -396,6 +396,28 @@ async def _build_dashboard(
         for label, agg in sorted(by_subject.items())
     ]
 
+    # ── Units passed, across every curriculum the student has worked in ──────
+    #
+    # Earlier-stream results count: a student moved between grades or streams
+    # keeps the time they spent. The denominator is the union of units in the
+    # served curriculum and units they have attempted, so passed ⊆ total holds
+    # by construction, and an earlier pass can never read as "5 of 2".
+    passed_unit_ids = {
+        r["unit_id"]
+        for r in await conn.fetch(
+            "SELECT DISTINCT unit_id FROM progress_sessions WHERE student_id = $1 AND passed = TRUE",
+            student_id,
+        )
+    }
+    attempted_unit_ids = {
+        r["unit_id"]
+        for r in await conn.fetch(
+            "SELECT DISTINCT unit_id FROM progress_sessions WHERE student_id = $1",
+            student_id,
+        )
+    }
+    served_unit_ids = {r["unit_id"] for r in unit_rows}
+
     # ── Next unit ──────────────────────────────────────────────────────────
     #
     # Half of question 1, "what am I doing this week". The other half — am I on
@@ -473,7 +495,8 @@ async def _build_dashboard(
 
     return {
         "summary": {
-            "units_completed": sum(1 for r in unit_rows if r["ever_passed"]),
+            "units_completed": len(passed_unit_ids),
+            "units_total": len(served_unit_ids | attempted_unit_ids),
             "quizzes_passed": stats_row["quizzes_passed"] or 0,
             "current_streak_days": streak.get("current", 0),
             "total_time_minutes": int(view_mins_row["total_minutes"] or 0),
