@@ -42,7 +42,7 @@ function PackageRow({
           {pkg.curriculum_name ?? pkg.curriculum_id}
         </p>
         <p className="text-xs text-gray-400">
-          Added {formatDate(pkg.assigned_at)} · order {pkg.sort_order}
+          Added {formatDate(pkg.assigned_at)}
         </p>
       </div>
       {confirm ? (
