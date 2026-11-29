@@ -258,6 +258,7 @@ export interface NextUnit {
 export interface StudentDashboard {
   summary: {
     units_completed: number;
+    units_total: number;
     quizzes_passed: number;
     current_streak_days: number;
     total_time_minutes: number;

@@ -21056,6 +21056,10 @@
             "type": "integer",
             "title": "Units Completed"
           },
+          "units_total": {
+            "type": "integer",
+            "title": "Units Total"
+          },
           "quizzes_passed": {
             "type": "integer",
             "title": "Quizzes Passed"
@@ -21076,6 +21080,7 @@
         "type": "object",
         "required": [
           "units_completed",
+          "units_total",
           "quizzes_passed",
           "current_streak_days",
           "total_time_minutes",

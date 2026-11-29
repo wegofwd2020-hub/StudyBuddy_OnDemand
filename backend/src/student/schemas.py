@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 class DashboardSummary(BaseModel):
     units_completed: int
+    units_total: int
     quizzes_passed: int
     current_streak_days: int
     total_time_minutes: int

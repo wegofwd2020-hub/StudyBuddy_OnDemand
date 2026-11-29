@@ -82,7 +82,7 @@ export default function DashboardPage() {
                   <p className="mt-1 text-2xl font-bold text-gray-900">
                     {data?.summary.units_completed ?? 0}
                     <span className="ml-1 text-base font-normal text-gray-400">
-                      / {totalUnits(data)}
+                      / {data?.summary.units_total ?? 0}
                     </span>
                   </p>
                   <p className="mt-1 text-xs text-gray-400">across your curriculum</p>
@@ -268,11 +268,6 @@ export default function DashboardPage() {
       </div>
     </div>
   );
-}
-
-/** Curriculum total, summed from the per-subject rows the server resolved. */
-function totalUnits(data: ReturnType<typeof useStudentDashboard>["data"]): number {
-  return data?.subject_progress.reduce((n, s) => n + s.units_total, 0) ?? 0;
 }
 
 function EmptyState() {
