@@ -299,6 +299,32 @@ async def test_retaking_a_unit_does_not_count_it_twice(client, db_conn):
     assert maths["units_completed"] <= maths["units_total"], maths
 
 
+@pytest.mark.asyncio
+async def test_units_passed_counts_only_units_in_the_served_curriculum(client, db_conn):
+    """A pass on a unit from an earlier stream must not inflate the summary count.
+
+    The denominator is the served curriculum's units; the numerator used to count
+    every passed unit across all sessions, so 1 current unit passed plus 2 earlier
+    ones read as 3/2.
+    """
+    school = await _school(client, "_overcount")
+    cid = await _school_curriculum(client, school, [("OC-1", "Maths"), ("OC-2", "Maths")])
+    other_school = await _school(client, "_overcount_old")
+    old_cid = await _school_curriculum(
+        client, other_school, [("OC-OLD-1", "Maths"), ("OC-OLD-2", "Maths")]
+    )
+    student = await _student(client, school)
+
+    await _quiz(client, student, "OC-1", cid, score=9, total=10, passed=True)
+    await _quiz(client, student, "OC-OLD-1", old_cid, score=9, total=10, passed=True)
+    await _quiz(client, student, "OC-OLD-2", old_cid, score=9, total=10, passed=True)
+
+    data = await _dashboard(client, student)
+    total = sum(s["units_total"] for s in data["subject_progress"])
+    assert data["summary"]["units_completed"] == 1, data["summary"]
+    assert data["summary"]["units_completed"] <= total, data
+
+
 # ── Q1 (part): what is next ───────────────────────────────────────────────────
 
 

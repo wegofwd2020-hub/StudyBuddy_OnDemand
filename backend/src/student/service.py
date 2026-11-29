@@ -272,7 +272,6 @@ async def _build_dashboard(
     stats_row = await conn.fetchrow(
         """
         SELECT
-            COUNT(DISTINCT CASE WHEN passed = TRUE THEN unit_id END)    AS units_completed,
             COUNT(CASE WHEN completed = TRUE AND passed = TRUE THEN 1 END) AS quizzes_passed,
             -- Questions right over questions answered (#669). This was an
             -- unweighted mean of per-session percentages while /analytics/
@@ -474,7 +473,7 @@ async def _build_dashboard(
 
     return {
         "summary": {
-            "units_completed": stats_row["units_completed"] or 0,
+            "units_completed": sum(1 for r in unit_rows if r["ever_passed"]),
             "quizzes_passed": stats_row["quizzes_passed"] or 0,
             "current_streak_days": streak.get("current", 0),
             "total_time_minutes": int(view_mins_row["total_minutes"] or 0),
