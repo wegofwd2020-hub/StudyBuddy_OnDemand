@@ -259,7 +259,8 @@ export default function ClassroomDetailPage() {
     .filter((a) => a.status === "active")
     .map((a) => ({
       id: a.forked_curriculum_id ?? a.curriculum_id,
-      label: a.grade != null ? `${a.name} — Grade ${a.grade}` : a.name,
+      label:
+        a.subject_names.length > 0 ? `${a.name} — ${a.subject_names.join(", ")}` : a.name,
     }))
     .filter((o) => !assignedIds.has(o.id));
   // Empty for two distinct reasons — distinguish them in the hint below.
