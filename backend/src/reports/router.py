@@ -66,7 +66,6 @@ from src.reports.service import (
     save_alert_settings,
     send_at_risk_reminder,
     subscribe_digest,
-    total_units_by_student,
 )
 from src.utils.logger import get_logger
 
@@ -180,6 +179,17 @@ async def student_roster(
             params = [school_id, sorted(permitted)]
         rows = await conn.fetch(
             f"""
+            WITH attempted AS (
+                -- Abandoned attempts count toward the denominator, as on the student
+                -- page. Still bounded by the enrolment date, so pre-enrolment work
+                -- stays hidden (FERPA).
+                SELECT ps.student_id, ARRAY_AGG(DISTINCT ps.unit_id) AS unit_ids
+                FROM progress_sessions ps
+                JOIN school_enrolments se ON se.student_id = ps.student_id
+                    AND se.school_id = $1 AND se.status = 'active'
+                    AND ps.started_at >= se.added_at
+                GROUP BY ps.student_id
+            )
             SELECT
                 s.student_id,
                 s.name                                              AS student_name,
@@ -190,6 +200,7 @@ async def student_roster(
                 -- curriculum (#638), so counting sessions here compared two
                 -- different things and could exceed 100%.
                 COUNT(DISTINCT ps.unit_id) FILTER (WHERE ps.passed)  AS units_completed,
+                att.unit_ids                                        AS attempted_unit_ids,
                 COALESCE(
                     AVG(CASE WHEN ps.score IS NOT NULL
                         THEN ps.score::float / NULLIF(ps.total_questions, 0) * 100
@@ -211,6 +222,7 @@ async def student_roster(
             -- differ between the two.
             FROM school_enrolments se
             JOIN students s ON s.student_id = se.student_id
+            LEFT JOIN attempted att ON att.student_id = s.student_id
             LEFT JOIN progress_sessions ps ON ps.student_id = s.student_id
                 AND ps.completed = true
                 -- Enrolling someone must not hand over what they did before
@@ -221,18 +233,11 @@ async def student_roster(
                 -- a school legitimately owns.
                 AND ps.started_at >= se.added_at
             WHERE se.school_id = $1 AND se.status = 'active' {grade_filter}
-            GROUP BY s.student_id, s.name, s.grade
+            GROUP BY s.student_id, s.name, s.grade, att.unit_ids
             ORDER BY s.name
             """,
             *params,
         )
-
-    # The denominator is each student's OWN curriculum, resolved the same way
-    # their content is (#638). Summing every default curriculum at their grade
-    # measured a Grade 11 student against four streams at once.
-    totals = await total_units_by_student(
-        request.app.state.pool, get_redis(request), rows, school_id
-    )
 
     # Subjects come from the same resolution content serving uses, so a student
     # is never labelled "Not Assigned" while being taught a real curriculum.
@@ -251,20 +256,24 @@ async def student_roster(
             conn, {u["unit_id"] for units in served.values() for u in units}
         )
 
+    # Denominator = served units ∪ units attempted since enrolment, the same
+    # definition as the student's own "units passed" (student/service.py), so
+    # passed ⊆ total and an earlier-stream pass cannot read as 5/2.
     students = []
     for r in rows:
         sid = str(r["student_id"])
         names = {display_subject(labels, u["unit_id"], u["subject"]) for u in served[sid]}
         subject_str = ", ".join(sorted(names)) if names else "Not Assigned"
+        total_units = {u["unit_id"] for u in served[sid]} | set(r["attempted_unit_ids"] or [])
 
         students.append(
             {
-                "student_id": str(r["student_id"]),
+                "student_id": sid,
                 "student_name": r["student_name"],
                 "grade": r["grade"],
                 "subject": subject_str,
                 "units_completed": int(r["units_completed"]),
-                "total_units": totals.get(str(r["student_id"]), 0),
+                "total_units": len(total_units),
                 "avg_score_pct": round(float(r["avg_score_pct"] or 0), 1),
                 "last_active": r["last_active"].isoformat() if r["last_active"] else None,
             }
