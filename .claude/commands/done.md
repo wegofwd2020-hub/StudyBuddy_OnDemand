@@ -4,12 +4,41 @@ description: Fast post-implementation gate — tests + lint + types on changed s
 
 You just declared a feature implemented. Before moving on, run the fast gate against what actually changed. **Target runtime: under 2 minutes.** Not a substitute for `/ship-ready` — that's the pre-PR gate.
 
+## Step 0 — Sync gate (runs first)
+
+The other gates only mean something if the code is current. Compare against `origin/main`,
+never the local `main`: a local `main` can sit far behind origin without anyone noticing.
+
+```bash
+git fetch --quiet origin || echo "FETCH FAILED"
+git branch --show-current
+git rev-list --left-right --count origin/main...HEAD   # <behind>	<ahead> vs origin/main
+git status --short
+git log --oneline @{u}..HEAD 2>/dev/null               # unpushed commits (empty if no upstream)
+git log --format=%s origin/main..HEAD | grep -E '^(debug|wip)\(' || true
+git diff origin/main...HEAD -- web | grep -E '^\+.*console\.' || true
+```
+
+| Check | Red (blocks `/done`) | Warn (report, don't block) |
+|---|---|---|
+| Fetch | `git fetch` failed: the sync check can't run | — |
+| Branch base | behind > 0 vs `origin/main` (base is stale; rebase or merge first) | — |
+| Local `main` | on `main` and behind origin, or any local commits not on origin | — |
+| Working tree | — | uncommitted changes (not in the diff being gated) |
+| Unpushed | — | commits not on the upstream branch |
+| Debug commits | — | `debug(...)` / `wip(...)` commits on the branch (fine on a feature branch, not for merge) |
+| Debug logs | — | `console.` added in `web/` (the signin leak in `46d9fc9` started this way) |
+
+Do not rebase, merge or reset automatically. Report the red row and stop.
+
 ## Step 1 — Identify scope
 
 ```bash
-git diff --name-only main...HEAD
+git diff --name-only origin/main...HEAD
 git status --short
 ```
+
+Use `origin/main`, not `main`, for every diff below.
 
 Bucket the changes:
 
@@ -63,8 +92,11 @@ Single table, one row per gate actually run:
 
 | Gate | Status | Time | Notes |
 |---|---|---|---|
+| sync (vs origin/main) | ✅ / ⚠️ / ❌ | ... | behind/ahead counts, warnings |
 | pytest | ✅ / ❌ | ... | ... |
 | ruff | ... | ... | ... |
+
+The sync row comes first. If it is red, say so and stop: tests run against a stale base prove nothing.
 
 Don't list gates you skipped (only confuses the reader). Do mention the skipped buckets in prose: "Web gates skipped — no TS/TSX changed."
 
