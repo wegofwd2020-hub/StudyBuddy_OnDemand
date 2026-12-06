@@ -21,7 +21,7 @@ export default function LoginPage() {
           <p className="text-sm text-gray-500">{t("login_subtitle")}</p>
         </CardHeader>
         <CardContent className="space-y-4">
-          <AnchorButton className="w-full justify-center" href="/auth/login">
+          <AnchorButton className="w-full justify-center" href="/signin">
             {t("login_btn")}
           </AnchorButton>
           <p className="text-center text-sm text-gray-500">

@@ -132,13 +132,15 @@ async def _enrol_student_with_work(
         )
         await conn.execute(
             """
-            INSERT INTO school_enrolments (school_id, student_email, student_id, status, grade)
-            VALUES ($1, $2, $3, 'active', $4)
+            INSERT INTO school_enrolments
+                (school_id, student_email, student_id, status, grade, added_at)
+            VALUES ($1, $2, $3, 'active', $4, $5)
             """,
             uuid.UUID(school_id),
             email,
             uuid.UUID(student_id),
             grade,
+            when,
         )
         await conn.execute(
             """

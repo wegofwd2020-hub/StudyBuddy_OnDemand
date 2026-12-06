@@ -106,7 +106,9 @@ async def _seed_curriculum(
             )
 
 
-async def _enrol(client: AsyncClient, school_id: str, grade: int, name: str) -> str:
+async def _enrol(
+    client: AsyncClient, school_id: str, grade: int, name: str, added_days_ago: int = 0
+) -> str:
     student_id = str(uuid.uuid4())
     email = f"denom-{student_id[:8]}@example.com"
     pool = client._transport.app.state.pool
@@ -127,13 +129,15 @@ async def _enrol(client: AsyncClient, school_id: str, grade: int, name: str) -> 
         )
         await conn.execute(
             """
-            INSERT INTO school_enrolments (school_id, student_email, student_id, status, grade)
-            VALUES ($1, $2, $3, 'active', $4)
+            INSERT INTO school_enrolments
+                (school_id, student_email, student_id, status, grade, added_at)
+            VALUES ($1, $2, $3, 'active', $4, now() - make_interval(days => $5))
             """,
             uuid.UUID(school_id),
             email,
             uuid.UUID(student_id),
             grade,
+            added_days_ago,
         )
     return student_id
 
@@ -237,7 +241,7 @@ async def test_at_risk_report_uses_the_same_denominator(client, db_conn):
     await _seed_curriculum(client, f"default-{_YEAR}-g12-commerce", 12, 6, subject="G12-COM")
 
     school = await _register_school(client, "_atrisk")
-    await _enrol(client, school["school_id"], 12, "At Risk Student")
+    await _enrol(client, school["school_id"], 12, "At Risk Student", added_days_ago=60)
 
     r = await client.get(
         f"/api/v1/reports/school/{school['school_id']}/at-risk", headers=_headers(school)
