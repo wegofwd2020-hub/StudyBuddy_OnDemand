@@ -103,7 +103,9 @@ async def _seed_curriculum(client: AsyncClient, curriculum_id: str, grade: int, 
             )
 
 
-async def _enrol(client: AsyncClient, school_id: str, grade: int, name: str) -> str:
+async def _enrol(
+    client: AsyncClient, school_id: str, grade: int, name: str, added_days_ago: int = 0
+) -> str:
     student_id = str(uuid.uuid4())
     email = f"numer-{student_id[:8]}@example.com"
     pool = client._transport.app.state.pool
@@ -124,13 +126,15 @@ async def _enrol(client: AsyncClient, school_id: str, grade: int, name: str) -> 
         )
         await conn.execute(
             """
-            INSERT INTO school_enrolments (school_id, student_email, student_id, status, grade)
-            VALUES ($1, $2, $3, 'active', $4)
+            INSERT INTO school_enrolments
+                (school_id, student_email, student_id, status, grade, added_at)
+            VALUES ($1, $2, $3, 'active', $4, now() - make_interval(days => $5))
             """,
             uuid.UUID(school_id),
             email,
             uuid.UUID(student_id),
             grade,
+            added_days_ago,
         )
     return student_id
 
@@ -249,7 +253,7 @@ async def test_at_risk_report_counts_distinct_units_too(client, db_conn):
     cid = f"default-{_YEAR}-g5"
     await _seed_curriculum(client, cid, 5, 4)
     school = await _register_school(client, "_atrisk_num")
-    student = await _enrol(client, school["school_id"], 5, "At Risk Retaker")
+    student = await _enrol(client, school["school_id"], 5, "At Risk Retaker", added_days_ago=60)
 
     # Long enough ago to be flagged inactive, so the student is listed at all.
     await _pass_unit(client, student, f"{cid}-U1", cid, 5, attempt=1, ago=timedelta(days=40))

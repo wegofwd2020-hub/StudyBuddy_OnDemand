@@ -2552,7 +2552,7 @@ async def get_at_risk_students(
             -- assigned to that student. Grade lives on both `students` and
             -- `school_enrolments`; the enrolment is the authority for "which
             -- grade at THIS school", so filter on it.
-            SELECT s.student_id, s.name, s.grade
+            SELECT s.student_id, s.name, s.grade, se.added_at
             FROM students s
             JOIN school_enrolments se ON se.student_id = s.student_id
             WHERE se.school_id = $1 AND se.status = 'active'
@@ -2576,6 +2576,24 @@ async def get_at_risk_students(
               AND ps.completed = TRUE
             GROUP BY ps.student_id
         ),
+        lesson_stats AS (
+            -- Lesson views are activity too. Without them a student who reads
+            -- lessons but has not sat a quiz shows "Never active" here while the
+            -- inactivity alert (find_inactive_students) counts them as active.
+            SELECT lv.student_id, MAX(lv.started_at) AS last_view
+            FROM lesson_views lv
+            WHERE lv.student_id IN (SELECT student_id FROM enrolled)
+            GROUP BY lv.student_id
+        ),
+        activity AS (
+            SELECT e.student_id, e.name, e.grade, e.added_at,
+                   GREATEST(qs.last_active, ls.last_view) AS last_active,
+                   qs.pass_rate_pct,
+                   qs.units_completed
+            FROM enrolled e
+            LEFT JOIN quiz_stats qs USING (student_id)
+            LEFT JOIN lesson_stats ls USING (student_id)
+        ),
         total_units AS (
             -- Placeholder only. The real denominator is each student's OWN
             -- resolved curriculum, filled in by total_units_by_student (#638);
@@ -2584,32 +2602,30 @@ async def get_at_risk_students(
             SELECT NULL::int AS grade, 0 AS total WHERE FALSE
         )
         SELECT
-            e.student_id,
-            e.name                                    AS student_name,
-            e.grade,
-            qs.last_active,
-            CASE WHEN qs.last_active IS NOT NULL
-                THEN EXTRACT(EPOCH FROM (NOW() - qs.last_active)) / 86400
+            a.student_id,
+            a.name                                    AS student_name,
+            a.grade,
+            a.last_active,
+            CASE WHEN a.last_active IS NOT NULL
+                THEN EXTRACT(EPOCH FROM (NOW() - a.last_active)) / 86400
             END::int                                  AS inactive_days,
-            qs.pass_rate_pct,
-            COALESCE(qs.units_completed, 0)           AS units_completed,
+            a.pass_rate_pct,
+            COALESCE(a.units_completed, 0)            AS units_completed,
             0                                         AS total_units,
-            CASE WHEN qs.last_active IS NULL
-                      OR EXTRACT(EPOCH FROM (NOW() - qs.last_active)) / 86400 > $2
-                 THEN TRUE ELSE FALSE END             AS inactive,
-            CASE WHEN COALESCE(qs.pass_rate_pct, 0) < $3
-                      AND COALESCE(qs.units_completed, 0) > 0
+            GREATEST(a.added_at, COALESCE(a.last_active, a.added_at))
+                < NOW() - make_interval(days => $2)   AS inactive,
+            CASE WHEN COALESCE(a.pass_rate_pct, 0) < $3
+                      AND COALESCE(a.units_completed, 0) > 0
                  THEN TRUE ELSE FALSE END             AS low_pass_rate,
             ars.seen_at                               AS seen_at
-        FROM enrolled e
-        LEFT JOIN quiz_stats qs USING (student_id)
-        LEFT JOIN total_units tu ON tu.grade = e.grade
+        FROM activity a
+        LEFT JOIN total_units tu ON tu.grade = a.grade
         LEFT JOIN at_risk_seen ars ON ars.school_id = $1::uuid
-                                   AND ars.student_id = e.student_id
+                                   AND ars.student_id = a.student_id
         WHERE
-            qs.last_active IS NULL
-            OR EXTRACT(EPOCH FROM (NOW() - qs.last_active)) / 86400 > $2
-            OR (COALESCE(qs.pass_rate_pct, 0) < $3 AND COALESCE(qs.units_completed, 0) > 0)
+            GREATEST(a.added_at, COALESCE(a.last_active, a.added_at))
+                < NOW() - make_interval(days => $2)
+            OR (COALESCE(a.pass_rate_pct, 0) < $3 AND COALESCE(a.units_completed, 0) > 0)
         ORDER BY inactive_days DESC NULLS LAST, pass_rate_pct ASC NULLS FIRST
         """,
         uuid.UUID(school_id),

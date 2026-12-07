@@ -22,8 +22,8 @@ export const PAGE = {
 
 export const SIGN_IN_LINK = {
   text: "Sign in with school account",
-  /** Auth0 with school connection param */
-  href: "/auth/login?connection=school",
+  /** Local school-provisioned sign-in (not Auth0) */
+  href: "/signin",
 } as const;
 
 // ---------------------------------------------------------------------------
