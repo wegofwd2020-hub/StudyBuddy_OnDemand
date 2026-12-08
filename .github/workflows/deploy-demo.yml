@@ -136,6 +136,15 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.DEMO_VPS_SSH_KEY }}
 
+      # Snapshot DB + content before rolling so a bad deploy can be rolled back to
+      # the data it started from. Fail-closed: no snapshot, no deploy.
+      - name: Pre-deploy snapshot (restic)
+        env:
+          SHORT_SHA: ${{ needs.build-and-push.outputs.short_sha }}
+        run: |
+          ssh ${{ secrets.DEMO_VPS_USER }}@${{ secrets.DEMO_VPS_HOST }} \
+            "bash -s -- predeploy ${SHORT_SHA}" < scripts/demo/snapshot.sh
+
       - name: Pull latest code on VPS
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
