@@ -14,11 +14,13 @@ district-wide curriculum assignment, and consolidated billing.
 
 ## Current state
 
-The platform is currently school-centric. Each school is an independent entity:
+The platform is currently school-centric. Each school is a separate tenant for
+administration, user data, billing and analytics:
 - `schools` table has no parent/district relationship
 - Billing is per-school (Stripe subscription per school)
 - Analytics are scoped per school
 - Admin accounts are per-school (School Admin can only see their own school)
+- Schools share platform curricula until they fork them, and run on shared infrastructure
 
 A district buying 20 school licenses today would need 20 separate School Admin
 accounts and no cross-school visibility — a serious friction point for district-level sales.
