@@ -33,6 +33,7 @@ pytest-asyncio==1.4.0
 anyio==4.14.1
 fakeredis==2.36.2
 openpyxl==3.1.5
+pyyaml==6.0.5
 
 # Pipeline dependencies (needed by celery-pipeline worker)
 # Bumped 2026-09-01 from 0.28.0, which could not construct a client at all
