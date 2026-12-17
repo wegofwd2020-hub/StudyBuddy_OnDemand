@@ -168,6 +168,10 @@ jobs:
             --cov-report=term-missing \
             --cov-fail-under=70
 
+      - name: Run Scenario 1 age-rule suite
+        working-directory: backend
+        run: python -m pytest scenario1_suite -v --tb=short
+
       - name: Check per-module coverage thresholds
         working-directory: backend
         run: python scripts/check_coverage_thresholds.py coverage.json
