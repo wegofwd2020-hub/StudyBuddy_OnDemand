@@ -1,10 +1,10 @@
 from datetime import date
-from enum import Enum
+from enum import StrEnum
 
 RESTRICT_MIN_AGE = 13
 
 
-class ConsentMode(str, Enum):
+class ConsentMode(StrEnum):
     RESTRICT_13_PLUS = "RESTRICT_13_PLUS"
 
 
