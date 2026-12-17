@@ -1,0 +1,170 @@
+# StudyBuddy — Scenario 1 mock test data
+# Version: 1.0 · Date: 2026-12-17
+# Companion to: scenario1_use_cases.md, scenario1_test_cases.md
+#
+# All dates are fixed. "today" is pinned so tests are deterministic (NFR-03, NFR-04).
+# No real child names, dates of birth, or emails. Every value here is synthetic.
+
+meta:
+  pinned_today: "2026-12-17"
+  time_zone: "America/Detroit"
+  mock_domain: "example.test"
+
+age_rules:
+  # Age = full years on pinned_today (A-02). Boundary cases are the important ones.
+  restrict_threshold: 13
+  note: "RESTRICT_13_PLUS blocks age < 13. Age 13 is allowed."
+
+students:
+  - id: S-01
+    label: "Age 12, one day before 13th birthday"
+    date_of_birth: "2013-12-18"
+    expected_age: 12
+    expected_access_under_restrict: blocked
+
+  - id: S-02
+    label: "Age 13 on pinned_today (birthday today)"
+    date_of_birth: "2013-12-17"
+    expected_age: 13
+    expected_access_under_restrict: allowed
+
+  - id: S-03
+    label: "Age 10, typical grade 5"
+    date_of_birth: "2016-04-02"
+    expected_age: 10
+    expected_access_under_restrict: blocked
+
+  - id: S-04
+    label: "Age 14, typical grade 8"
+    date_of_birth: "2012-09-30"
+    expected_age: 14
+    expected_access_under_restrict: allowed
+
+  - id: S-05
+    label: "Age 17, grade 12"
+    date_of_birth: "2009-03-15"
+    expected_age: 17
+    expected_access_under_restrict: allowed
+
+  - id: S-06
+    label: "Age 13, grade 4 (advanced reader; grade is a suggestion only, R-05)"
+    date_of_birth: "2013-05-20"
+    expected_age: 13
+    grade_setting: 4
+    expected_access_under_restrict: allowed
+    expected_grade_message: suggestion_only
+
+  - id: S-07
+    label: "Age 12, grade 9 (grade must not unlock access, R-05)"
+    date_of_birth: "2014-08-01"
+    expected_age: 12
+    grade_setting: 9
+    expected_access_under_restrict: blocked
+
+invalid_dates:
+  - id: D-01
+    label: "Empty"
+    value: ""
+    expected_error: date_required
+  - id: D-02
+    label: "Not a date"
+    value: "2013-13-45"
+    expected_error: date_invalid
+  - id: D-03
+    label: "Future date"
+    value: "2030-01-01"
+    expected_error: date_in_future
+  - id: D-04
+    label: "Before 1900"
+    value: "1899-12-31"
+    expected_error: date_too_old
+  - id: D-05
+    label: "Wrong format"
+    value: "17/12/2013"
+    expected_error: date_invalid
+
+emails:
+  valid:
+    - "parent.one@example.test"
+    - "parent+pilot@example.test"
+  invalid:
+    - ""
+    - "no-at-sign.example.test"
+    - "two@@example.test"
+    - "space in@example.test"
+
+waitlist_submissions:
+  - id: W-01
+    label: "Valid, 13–14 band, no free text"
+    email: "parent.one@example.test"
+    age_band: "13–14"
+    free_text: ""
+    src: "linkedin-poster"
+    expected: accepted
+  - id: W-02
+    label: "Valid, 17 or older, with free text"
+    email: "parent+pilot@example.test"
+    age_band: "17 or older"
+    free_text: "Our household is far from the nearest school."
+    src: ""
+    expected: accepted
+  - id: W-03
+    label: "Missing email"
+    email: ""
+    age_band: "15–16"
+    expected: blocked_email_required
+  - id: W-04
+    label: "Missing age band"
+    email: "parent.one@example.test"
+    age_band: ""
+    expected: blocked_age_band_required
+  - id: W-05
+    label: "Malformed email"
+    email: "no-at-sign.example.test"
+    age_band: "15–16"
+    expected: blocked_email_invalid
+
+mode_changes:
+  - id: M-01
+    label: "Default mode on new school-of-one"
+    account: school_of_one_new
+    expected_mode: RESTRICT_13_PLUS
+  - id: M-02
+    label: "Parent confirms restricted mode (no change)"
+    account: school_of_one_new
+    requested_mode: RESTRICT_13_PLUS
+    expected: accepted
+    expected_audit_entry: false
+  - id: M-03
+    label: "Parent requests under-13 consent mode in UI"
+    account: school_of_one_new
+    requested_mode: UNDER_13_CONSENT
+    expected: rejected_not_available
+  - id: M-04
+    label: "Direct API request for under-13 consent mode"
+    account: school_of_one_new
+    requested_mode: UNDER_13_CONSENT
+    via: api
+    expected: rejected_not_available
+    expected_audit_entry: false
+
+audit_expectations:
+  required_fields:
+    - account_id
+    - previous_mode
+    - new_mode
+    - actor_id
+    - timestamp_utc
+  forbidden_fields:
+    - child_name
+    - date_of_birth
+
+school_of_one:
+  - id: SOO-01
+    label: "New family account, one parent, billing set up"
+    country: US
+    expected: created
+  - id: SOO-02
+    label: "Family account outside the US"
+    country: CA
+    expected: blocked_not_available_in_country
