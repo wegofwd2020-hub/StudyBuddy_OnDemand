@@ -1,0 +1,134 @@
+{
+  "slides": [
+    {
+      "kicker": "StudyBuddy OnDemand · Feature guide",
+      "title": "Lessons, always current.",
+      "accent": "#15803d",
+      "kickerColor": "#fcd34d",
+      "points": [
+        "AI-powered lessons, quizzes and tutorials, scoped to your curriculum.",
+        "You stay in control of every unit that reaches students.",
+        "Early access · For teachers and school leaders."
+      ]
+    },
+    {
+      "kicker": "What it is",
+      "title": "A bridge from the classroom to the world students live in",
+      "accent": "#0d9488",
+      "kickerColor": "#0f766e",
+      "points": [
+        "Each draft is scoped by six dimensions: curriculum, grade, language, prior coverage, format and real-world framing.",
+        "Teachers approve every unit before a student sees it."
+      ]
+    },
+    {
+      "kicker": "Your workflow",
+      "title": "Adopt, adjust, assign, review",
+      "accent": "#d97706",
+      "kickerColor": "#b45309",
+      "points": [
+        "Adopt a curriculum your school has adopted.",
+        "Adjust any unit's content where your school allows it.",
+        "Assign the unit to your class.",
+        "Review how students are doing on lessons and quizzes."
+      ]
+    },
+    {
+      "kicker": "Curriculum catalog",
+      "title": "Start from a unit that already fits your course",
+      "accent": "#0284c7",
+      "kickerColor": "#0369a1",
+      "points": [
+        "Units are organised by grade, subject and unit.",
+        "Each unit lists its sections, key points and quiz sets.",
+        "Your school controls which units reach which class."
+      ]
+    },
+    {
+      "kicker": "Review and control",
+      "title": "You review first. Every unit shows its status.",
+      "accent": "#15803d",
+      "kickerColor": "#15803d",
+      "points": [
+        "Statuses run draft, pending, approved, published.",
+        "Students see a unit only after it is published.",
+        "Approval and publishing are recorded."
+      ]
+    },
+    {
+      "kicker": "Lessons",
+      "title": "Each lesson has the structure students need",
+      "accent": "#0d9488",
+      "kickerColor": "#0f766e",
+      "points": [
+        "Introduction, core concepts, worked examples, real-world applications, summary.",
+        "Examples students recognise, chosen for the topic.",
+        "Reading level and depth follow the grade you set."
+      ]
+    },
+    {
+      "kicker": "Tutorials and experiments",
+      "title": "Step-by-step help when a student is stuck",
+      "accent": "#7c3aed",
+      "kickerColor": "#6d28d9",
+      "points": [
+        "Step-by-step walkthroughs with visuals.",
+        "Hands-on experiments with clear steps and questions."
+      ]
+    },
+    {
+      "kicker": "Quizzes",
+      "title": "Quizzes that check understanding right away",
+      "accent": "#f43f5e",
+      "kickerColor": "#e11d48",
+      "points": [
+        "Three quiz sets per unit, drawn from a larger pool.",
+        "Per-question feedback as students answer.",
+        "Grading happens on the server, not in the browser."
+      ]
+    },
+    {
+      "kicker": "Class view and reports",
+      "title": "See how each class and student is doing",
+      "accent": "#0284c7",
+      "kickerColor": "#0369a1",
+      "points": [
+        "Lessons viewed and quizzes completed, by class.",
+        "Reports flag students who may need help.",
+        "Students can rate a lesson and leave a note. You decide the follow-up."
+      ]
+    },
+    {
+      "kicker": "Languages and access",
+      "title": "English by default, with more languages",
+      "accent": "#7c3aed",
+      "kickerColor": "#6d28d9",
+      "points": [
+        "English, French and Spanish content is pre-generated and ready when students open it.",
+        "Designed toward WCAG 2.1 AA; accessibility work is ongoing.",
+        "Audio lessons come with text alternatives."
+      ]
+    },
+    {
+      "kicker": "Privacy and trust",
+      "title": "Built for schools, with AI labelled on every piece",
+      "accent": "#15803d",
+      "kickerColor": "#15803d",
+      "points": [
+        "Accounts are provisioned by the school; no parental-consent step for students.",
+        "Only name, email, grade and language are collected. No advertising trackers.",
+        "Every lesson, quiz and tutorial is labelled as AI-generated."
+      ]
+    },
+    {
+      "kicker": "Try it",
+      "title": "See it working in the live demo",
+      "accent": "#d97706",
+      "kickerColor": "#b45309",
+      "points": [
+        "Teacher demo: demo.usestudybuddy.com",
+        "Walk the curriculum catalog, then a classroom view."
+      ]
+    }
+  ]
+}
