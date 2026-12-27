@@ -117,8 +117,8 @@ const SLIDES: Slide[] = [
     accent: "bg-violet-600",
     text: "text-violet-700",
     points: [
-      "English is ready by default. French and Spanish are generated on request.",
-      "Built toward WCAG 2.1 AA, with screen-reader labels on every control.",
+      "English, French and Spanish content is pre-generated and ready when students open it.",
+      "Designed toward WCAG 2.1 AA; accessibility work is ongoing.",
       "Audio lessons come with text alternatives.",
     ],
   },
