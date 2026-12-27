@@ -11,7 +11,7 @@ export default function FeaturesPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="border-b bg-white px-6 py-14 text-center">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-amber-700">
+        <p className="mb-2 text-sm font-semibold tracking-widest text-amber-700 uppercase">
           Early access
         </p>
         <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl">Feature guide</h1>

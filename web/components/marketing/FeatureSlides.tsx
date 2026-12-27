@@ -7,7 +7,7 @@ type Slide = {
   kicker: string;
   title: string;
   accent: string; // Tailwind background class for the accent bar
-  text: string;   // Tailwind text class for the kicker
+  text: string; // Tailwind text class for the kicker
   points: string[];
 };
 
@@ -169,18 +169,29 @@ export function FeatureSlides() {
   const slide = SLIDES[index];
 
   return (
-    <section aria-roledescription="carousel" aria-label="StudyBuddy feature slides" className="mx-auto max-w-4xl px-6 py-10">
+    <section
+      aria-roledescription="carousel"
+      aria-label="StudyBuddy feature slides"
+      className="mx-auto max-w-4xl px-6 py-10"
+    >
       <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
         <div className={`h-2 w-full ${slide.accent}`} aria-hidden="true" />
         <div className="min-h-[340px] p-8 sm:p-12">
-          <p className={`mb-2 text-sm font-semibold uppercase tracking-widest ${slide.text}`}>
+          <p
+            className={`mb-2 text-sm font-semibold tracking-widest uppercase ${slide.text}`}
+          >
             {slide.kicker}
           </p>
-          <h2 className="mb-6 text-3xl font-bold text-gray-900 sm:text-4xl">{slide.title}</h2>
+          <h2 className="mb-6 text-3xl font-bold text-gray-900 sm:text-4xl">
+            {slide.title}
+          </h2>
           <ul className="space-y-3 text-lg leading-relaxed text-gray-700">
             {slide.points.map((p) => (
               <li key={p} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gray-400" />
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gray-400"
+                />
                 <span>{p}</span>
               </li>
             ))}
@@ -196,7 +207,11 @@ export function FeatureSlides() {
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Previous
           </button>
-          <div className="flex items-center gap-2" role="group" aria-label="Choose a slide">
+          <div
+            className="flex items-center gap-2"
+            role="group"
+            aria-label="Choose a slide"
+          >
             {SLIDES.map((s, i) => (
               <button
                 key={s.title}
