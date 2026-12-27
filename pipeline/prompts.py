@@ -1,7 +1,7 @@
 """
 pipeline/prompts.py
 
-Prompt builders for StudyBuddy OnDemand content generation.
+Prompt builders for StudyBuddy content generation.
 
 All functions are pure — they return prompt strings and make no API calls.
 Each prompt instructs Claude to return ONLY valid JSON matching the target schema.

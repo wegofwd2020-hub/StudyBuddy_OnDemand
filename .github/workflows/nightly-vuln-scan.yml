@@ -50,7 +50,7 @@ jobs:
       - name: Build report markdown
         run: |
           {
-            echo "# Vulnerability scan — StudyBuddy OnDemand"
+            echo "# Vulnerability scan — StudyBuddy"
             echo
             echo "_Nightly \`pip-audit\` scan: $(date -u +%FT%TZ)_"
             echo

@@ -1,7 +1,7 @@
 """
 backend/src/core/app_factory.py
 
-Application factory for the StudyBuddy OnDemand FastAPI app.
+Application factory for the StudyBuddy FastAPI app.
 
 Separates app *creation* from app *registration* so that:
   - Routers never need to import from main.py (no circular imports).
@@ -360,7 +360,7 @@ def create_app() -> FastAPI:
     _init_sentry()
 
     app = FastAPI(
-        title="StudyBuddy OnDemand API",
+        title="StudyBuddy API",
         version=settings.APP_VERSION,
         docs_url="/api/docs" if settings.APP_ENV != "production" else None,
         redoc_url="/api/redoc" if settings.APP_ENV != "production" else None,

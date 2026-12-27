@@ -1,5 +1,5 @@
 /**
- * Compliance standards data for StudyBuddy OnDemand.
+ * Compliance standards data for StudyBuddy.
  *
  * This file is the single source of truth for every accessibility, privacy,
  * and content standard the platform targets or complies with.

@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Implementation Log
+# StudyBuddy — Implementation Log
 
 ## Implementation Log
 

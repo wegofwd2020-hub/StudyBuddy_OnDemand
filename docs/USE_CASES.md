@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Use Cases & User Stories
+# StudyBuddy — Use Cases & User Stories
 
 _Last updated: 2026-04-26. Derived from CLAUDE.md status, docs/PROGRESS_epics.csv, and docs/epics/._
 

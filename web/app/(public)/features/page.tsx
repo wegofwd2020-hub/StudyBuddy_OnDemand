@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { FeatureSlides } from "@/components/marketing/FeatureSlides";
 
 export const metadata: Metadata = {
-  title: "StudyBuddy OnDemand — Feature guide",
+  title: "StudyBuddy — Feature guide",
   description:
-    "A short slide tour of StudyBuddy OnDemand for teachers and school leaders: adopt, adjust, assign and review lessons, quizzes and class reports.",
+    "A short slide tour of StudyBuddy for teachers and school leaders: adopt, adjust, assign and review lessons, quizzes and class reports.",
 };
 
 export default function FeaturesPage() {

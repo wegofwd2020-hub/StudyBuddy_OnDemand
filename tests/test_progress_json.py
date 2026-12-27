@@ -14,7 +14,7 @@ def test_build_progress_json_shape():
              4: {"num": 4, "title": "Epic 4 — Bar", "status": "💭 Your call", "file": "EPIC_04_bar.md"}}
     commits = [{"epics": [1]}, {"epics": [1]}, {"epics": []}]
     doc = build_progress_json(epics, commits)
-    assert doc["source"] == "epics" and doc["project"] == "StudyBuddy OnDemand"
+    assert doc["source"] == "epics" and doc["project"] == "StudyBuddy"
     feats = {f["id"]: f for f in doc["features"]}
     assert feats["Epic 1"]["status"] == "done" and feats["Epic 1"]["commits"] == 2
     assert feats["Epic 1"]["name"] == "Foo"      # "Epic N —" prefix stripped

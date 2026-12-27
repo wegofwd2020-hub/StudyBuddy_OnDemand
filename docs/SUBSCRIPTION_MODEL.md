@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Subscription & Pricing Model
+# StudyBuddy — Subscription & Pricing Model
 
 > **Single source of truth for pricing:** `backend/src/pricing.py` and `web/lib/pricing.ts`
 > To change any price, edit those two files only. No other code needs to change.

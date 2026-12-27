@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Product Epics
+# StudyBuddy — Product Epics
 
 Platform roadmap is complete through the Help System (Phases 1–11, A–E, Help).
 These epics represent the candidate directions for what comes next.

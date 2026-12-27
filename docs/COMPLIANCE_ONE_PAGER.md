@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Compliance & Content-Quality One-Pager
+# StudyBuddy — Compliance & Content-Quality One-Pager
 
 **Audience:** School / district procurement, IT security, and privacy reviewers.
 **Purpose:** Map StudyBuddy's enforced content-quality and privacy gates onto the standards

@@ -47,7 +47,7 @@ export default async function JTScenarioPage({ params }: PageProps) {
         <ScenarioVideoPlayer scenario={scenario} />
 
         <p className="mt-10 text-center text-xs text-gray-400">
-          Scenario authored by John Thomas · StudyBuddy OnDemand
+          Scenario authored by John Thomas · StudyBuddy
         </p>
       </div>
     </div>

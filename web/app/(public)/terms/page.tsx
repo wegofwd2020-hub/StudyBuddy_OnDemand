@@ -14,9 +14,9 @@ export default function TermsPage() {
             1. Acceptance of Terms
           </h2>
           <p>
-            By accessing or using StudyBuddy OnDemand (&ldquo;Service&rdquo;), you agree
-            to be bound by these Terms of Service. If you are under 18, your parent or
-            guardian must agree on your behalf.
+            By accessing or using StudyBuddy (&ldquo;Service&rdquo;), you agree to be
+            bound by these Terms of Service. If you are under 18, your parent or guardian
+            must agree on your behalf.
           </p>
         </section>
 

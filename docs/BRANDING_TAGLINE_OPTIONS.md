@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Tagline Options
+# StudyBuddy — Tagline Options
 
 > Brainstorming doc to pick a canonical one-liner for the rebrand from
 > "STEM tutoring platform" → "AI-powered education enhancement tool."

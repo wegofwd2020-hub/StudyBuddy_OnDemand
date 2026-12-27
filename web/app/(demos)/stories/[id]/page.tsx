@@ -46,7 +46,7 @@ export default async function SocialStoryPage({ params }: PageProps) {
         <ScenarioVideoPlayer scenario={story} />
 
         <p className="mt-10 text-center text-xs text-gray-400">
-          Social-story prototype · StudyBuddy OnDemand
+          Social-story prototype · StudyBuddy
         </p>
       </div>
     </div>
