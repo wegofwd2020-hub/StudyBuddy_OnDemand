@@ -6,7 +6,7 @@
 
 ## What it is
 
-Rebrand StudyBuddy OnDemand from a **"STEM tutoring platform"** to an
+Rebrand StudyBuddy from a **"STEM tutoring platform"** to an
 **AI-powered education enhancement tool** — the "information bridge" between a
 student's classroom lessons and the current world, scoped to their grade,
 subject, and language.

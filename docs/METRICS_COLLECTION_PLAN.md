@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Metrics collection plan and runbook
+# StudyBuddy — Metrics collection plan and runbook
 
 **Status:** plan, not yet built. Phase 0 can start now with no new infrastructure.
 **Measured against:** `origin/main` @ `e8cfd5b5` (2026-12-19).

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { School, GraduationCap, BookOpen, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Explore StudyBuddy OnDemand — Platform Tour",
+  title: "Explore StudyBuddy — Platform Tour",
   description:
-    "Discover what StudyBuddy OnDemand can do for your school. Explore the platform from the perspective of a school admin, teacher, or student — before you register.",
+    "Discover what StudyBuddy can do for your school. Explore the platform from the perspective of a school admin, teacher, or student — before you register.",
 };
 
 const ROLES = [
@@ -77,8 +77,8 @@ export default function TourPage() {
           Explore the platform
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base text-gray-500">
-          Choose a role to see exactly what you can do with StudyBuddy OnDemand. Each tour
-          walks through the key capabilities, step by step.
+          Choose a role to see exactly what you can do with StudyBuddy. Each tour walks
+          through the key capabilities, step by step.
         </p>
       </div>
 

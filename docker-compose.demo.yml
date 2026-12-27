@@ -1,7 +1,7 @@
 # DEPRECATED — superseded by deploy/mambakkam/overrides.yml
 # Use deploy/mambakkam/deploy.sh instead of this file.
 # =============================================================================
-# StudyBuddy OnDemand — Docker Compose: Demo (Hetzner) override
+# StudyBuddy — Docker Compose: Demo (Hetzner) override
 #
 # Layered on top of the base `docker-compose.yml`. Run with:
 #   docker compose -f docker-compose.yml -f docker-compose.demo.yml \

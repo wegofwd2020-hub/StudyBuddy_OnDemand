@@ -1,5 +1,5 @@
 # =============================================================================
-# StudyBuddy OnDemand — Mambakkam demo server overrides (Hetzner)
+# StudyBuddy — Mambakkam demo server overrides (Hetzner)
 #
 # Layered on top of docker-compose.yml. Run with:
 #   deploy/mambakkam/deploy.sh

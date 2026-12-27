@@ -1,7 +1,7 @@
 # DEPRECATED — superseded by deploy/vaganam/overrides.yml
 # Use deploy/vaganam/start.sh instead of this file.
 # =============================================================================
-# StudyBuddy OnDemand — Docker Compose override: use HOST Postgres (pg14)
+# StudyBuddy — Docker Compose override: use HOST Postgres (pg14)
 #
 # Why: avoid the 5432 collision on a dev box that already runs a system
 # Postgres. Drops the containerized `db` and `pgbouncer` services; repoints

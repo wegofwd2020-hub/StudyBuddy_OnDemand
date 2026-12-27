@@ -1,5 +1,5 @@
 # =============================================================================
-# StudyBuddy OnDemand — Web Frontend Dockerfile
+# StudyBuddy — Web Frontend Dockerfile
 # Multi-stage build: deps → builder → runner
 # Local dev: source is bind-mounted; image is used for production-style runs.
 # =============================================================================

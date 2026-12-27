@@ -26,7 +26,7 @@ const hex = (c) => c.replace("#", "").toUpperCase();
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
-pres.title = "StudyBuddy OnDemand feature guide";
+pres.title = "StudyBuddy feature guide";
 
 function cover(slide, s) {
   slide.background = { color: PALETTE.green };

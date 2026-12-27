@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# StudyBuddy OnDemand — Graceful Shutdown Script
+# StudyBuddy — Graceful Shutdown Script
 #
 # Usage:
 #   ./dev_stop.sh              — graceful shutdown; data preserved
@@ -278,7 +278,7 @@ shutdown_bare() {
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 echo ""
-echo -e "${BLUE}StudyBuddy OnDemand — Graceful Shutdown${NC}"
+echo -e "${BLUE}StudyBuddy — Graceful Shutdown${NC}"
 [[ "$FORCE" == "true" ]] && warn "Force mode enabled — skipping task drain"
 echo ""
 

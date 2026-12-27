@@ -538,7 +538,7 @@ def print_summary() -> None:
 # ── Entry Point ───────────────────────────────────────────────────────────────
 
 async def main(reset: bool = False) -> None:
-    print("\n  StudyBuddy OnDemand — Developer Environment Setup")
+    print("\n  StudyBuddy — Developer Environment Setup")
     print(f"  Database: {DATABASE_URL.split('@')[-1]}")
 
     conn = await asyncpg.connect(DATABASE_URL)

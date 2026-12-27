@@ -58,7 +58,7 @@ jobs:
             --glossary docs/GLOSSARY.md \
             --docs docs \
             --out glossary-drift-report.md \
-            --project "StudyBuddy OnDemand"
+            --project "StudyBuddy"
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Upsert glossary-drift issue

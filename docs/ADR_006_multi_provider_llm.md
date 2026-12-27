@@ -107,4 +107,4 @@ the pipeline — never the publish path.
 
 > **Naming note:** Mentible (the `StudyBuddy_SelfLearner` repo) has its own,
 > separate `ADR-005-multi-provider-llm-support.md` governing *its* provider support.
-> This ADR-006 is StudyBuddy OnDemand's; the two are independent.
+> This ADR-006 is StudyBuddy's; the two are independent.

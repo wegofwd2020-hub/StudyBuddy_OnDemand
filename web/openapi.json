@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "StudyBuddy OnDemand API",
+    "title": "StudyBuddy API",
     "version": "0.1.0"
   },
   "paths": {

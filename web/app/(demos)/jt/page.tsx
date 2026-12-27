@@ -110,7 +110,7 @@ export default function JTLandingPage() {
         </div>
 
         <p className="mt-10 text-center text-xs text-gray-400">
-          StudyBuddy OnDemand · authored use cases
+          StudyBuddy · authored use cases
         </p>
       </div>
     </div>

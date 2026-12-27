@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Progress Chart
+# StudyBuddy — Progress Chart
 
 _Auto-generated 2026-12-27T07:54:58+00:00. Regenerated nightly at 21:00 EST._
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scan studybuddy-docs for API-route and env-var references that no longer
-exist in StudyBuddy_OnDemand's backend source.
+exist in StudyBuddy's backend source.
 
 Scope is deliberately narrow: routes (drift → 404s) + env vars (drift → failed
 boots). Python fence content and Pydantic field references are out of scope
@@ -148,7 +148,7 @@ def render_report(
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     lines = [
-        "# Documentation Drift — StudyBuddy OnDemand",
+        "# Documentation Drift — StudyBuddy",
         "",
         f"_Scan run: {now}_",
         "",

@@ -1,4 +1,4 @@
-# EXTRACT WISDOM: StudyBuddy OnDemand
+# EXTRACT WISDOM: StudyBuddy
 
 > A K-12 AI education platform whose architecture quietly makes "always current" a structural property, not a marketing claim.
 

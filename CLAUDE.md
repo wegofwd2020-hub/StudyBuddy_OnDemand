@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — CLAUDE.md
+# StudyBuddy — CLAUDE.md
 
 Backend-powered AI education platform for Grades 5–12. StudyBuddy is the
 information bridge between classroom lessons and the current world. Students

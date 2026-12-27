@@ -1,4 +1,4 @@
-# StudyBuddy OnDemand — Contextual Help System Design
+# StudyBuddy — Contextual Help System Design
 
 **Status:** Design exploration — **partly superseded, see the note below**  
 **Date:** 2026-04-12 (revised 2026-04-12 — Layer 0 Discovery added)  
@@ -325,7 +325,7 @@ again.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Welcome to StudyBuddy OnDemand — let's set up your school          │
+│  Welcome to StudyBuddy — let's set up your school          │
 │  Complete these steps to get your first classroom running.          │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                     │
@@ -550,7 +550,7 @@ Context collector
         ▼
 Query builder
   Constructs a structured prompt:
-  "You are a help assistant for StudyBuddy OnDemand.
+  "You are a help assistant for StudyBuddy.
    Persona: School Admin. Current page: /school/classrooms.
    Question: {user_question}
    Use only the following reference content to answer: {retrieved_chunks}

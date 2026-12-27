@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# run-tests.sh — StudyBuddy OnDemand Web Frontend Test Runner
+# run-tests.sh — StudyBuddy Web Frontend Test Runner
 # =============================================================================
 # Runs the full Vitest unit test suite and (optionally) the Playwright E2E suite.
 #
@@ -74,7 +74,7 @@ separator() { echo -e "${cyan}$(printf '─%.0s' {1..70})${reset}"; }
 # Header
 # ---------------------------------------------------------------------------
 separator
-echo -e "${bold}  StudyBuddy OnDemand — Test Runner${reset}"
+echo -e "${bold}  StudyBuddy — Test Runner${reset}"
 echo -e "  Directory : $SCRIPT_DIR"
 echo -e "  Date/Time : $(date '+%Y-%m-%d %H:%M:%S')"
 separator

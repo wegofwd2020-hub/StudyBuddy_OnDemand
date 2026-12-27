@@ -1,5 +1,5 @@
 # =============================================================================
-# StudyBuddy OnDemand — Pipeline Dockerfile
+# StudyBuddy — Pipeline Dockerfile
 # Used for running build_grade.py, build_unit.py, seed_default.py CLI tools.
 # This container does NOT start a server — it is invoked by docker compose run.
 # =============================================================================

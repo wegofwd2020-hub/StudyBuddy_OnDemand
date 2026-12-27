@@ -1,5 +1,5 @@
 # =============================================================================
-# StudyBuddy OnDemand — studybuddy server overrides (Hetzner, 77.42.13.139)
+# StudyBuddy — studybuddy server overrides (Hetzner, 77.42.13.139)
 #
 # Layered on top of docker-compose.yml. Deploy with:
 #   deploy/studybuddy/deploy.sh

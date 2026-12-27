@@ -52,7 +52,7 @@ def build_progress_json(epics: dict[int, dict], commits: list[dict]) -> dict:
         features.append({"id": f"Epic {num}", "name": name,
                          "status": _status_to_canonical(e["status"]),
                          "commits": commit_counts.get(num, 0)})
-    return {"project": "StudyBuddy OnDemand",
+    return {"project": "StudyBuddy",
             "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source": "epics", "stage": "late-build", "features": features}
 
@@ -149,7 +149,7 @@ def render(epics: dict[int, dict], commits: list[dict]) -> str:
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     lines: list[str] = []
-    lines.append("# StudyBuddy OnDemand — Progress Chart")
+    lines.append("# StudyBuddy — Progress Chart")
     lines.append("")
     lines.append(f"_Auto-generated {now}. Regenerated nightly at 21:00 EST._")
     lines.append("")

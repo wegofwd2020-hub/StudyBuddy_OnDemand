@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# StudyBuddy OnDemand — Local Host PostgreSQL Init
+# StudyBuddy — Local Host PostgreSQL Init
 #
 # PURPOSE
 #   Creates the studybuddy role and databases on the host PostgreSQL instance
