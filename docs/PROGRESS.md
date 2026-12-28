@@ -1,6 +1,6 @@
 # StudyBuddy — Progress Chart
 
-_Auto-generated 2026-12-27T07:54:58+00:00. Regenerated nightly at 21:00 EST._
+_Auto-generated 2026-12-28T08:56:40+00:00. Regenerated nightly at 21:00 EST._
 
 Source: `docs/epics/` (feature manifest) + `git log` (activity). Script: `scripts/generate_progress.py`.
 
@@ -243,7 +243,7 @@ Tickets with 2+ commits — each extra commit is an iteration or rework.
 
 ## Agent orchestration — in flight
 
-_As of 2026-12-27 07:54 UTC: 4 agent task(s) in flight (4 escalated); 1 approved._
+_As of 2026-12-28 08:56 UTC: 4 agent task(s) in flight (4 escalated); 1 approved._
 
 | # | status | sev | last gate | title |
 | --- | --- | --- | --- | --- |
